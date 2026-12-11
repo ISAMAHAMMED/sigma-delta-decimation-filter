@@ -1,0 +1,4 @@
+input_tone_hz,cic_only_sndr_db,fir_compensated_sndr_db,sndr_change_db
+10,104.78,99.72,-5.06
+500,117.90,119.65,1.75
+990,97.70,100.16,2.46
