@@ -52,10 +52,10 @@ Both configurations are evaluated using input tones at 10 Hz, 500 Hz, and 990 Hz
 
 | Parameter | Value |
 |---|---:|
-| Input sampling frequency, \(F_s\) | 10 MHz |
-| Decimation factor, \(R\) | 2048 |
-| CIC order, \(N\) | 2 |
-| Differential delay, \(M\) | 1 |
+| Input sampling frequency, $F_s$ | 10 MHz |
+| Decimation factor, $R$ | 2048 |
+| CIC order, $N$ | 2 |
+| Differential delay, $M$ | 1 |
 | Actual CIC output sampling frequency | 4882.8125 Hz |
 | Output Nyquist frequency | 2441.40625 Hz |
 | CIC internal register width | 24 bits |
@@ -67,11 +67,11 @@ Both configurations are evaluated using input tones at 10 Hz, 500 Hz, and 990 Hz
 
 The decimated output rate is
 
-\[
+$$
 F_{\mathrm{out}} = \frac{F_s}{R}
 = \frac{10,000,000}{2048}
 = 4882.8125\ \text{Hz}.
-\]
+$$
 
 The output Nyquist frequency is therefore approximately 2441.40625 Hz.
 
@@ -143,27 +143,27 @@ The integrator stages operate at the high input sampling rate. After downsamplin
 
 ### 4.2 Transfer function
 
-For a CIC filter with order \(N\), decimation factor \(R\), and differential delay \(M\), the transfer function referred to the high-rate input is
+For a CIC filter with order $N$, decimation factor $R$, and differential delay $M$, the transfer function referred to the high-rate input is
 
-\[
+$$
 H_{\mathrm{CIC}}(z)
 =
 \left(\frac{1-z^{-RM}}{1-z^{-1}}\right)^N.
-\]
+$$
 
-For this project, \(N=2\), \(R=2048\), and \(M=1\):
+For this project, $N=2$, $R=2048$, and $M=1$:
 
-\[
+$$
 H_{\mathrm{CIC}}(z)
 =
 \left(\frac{1-z^{-2048}}{1-z^{-1}}\right)^2.
-\]
+$$
 
 The unnormalised DC gain is
 
-\[
+$$
 G_{\mathrm{DC}}=(RM)^N=2048^2=4,194,304=2^{22}.
-\]
+$$
 
 The CIC response has a sinc-shaped magnitude response. Its gain is approximately unity near DC when normalised, but decreases as frequency increases. This frequency-dependent attenuation is called **passband droop**.
 
@@ -197,18 +197,18 @@ The FIR is an approximate compensation filter. It is not an exact inverse of the
 
 The FIR uses the symmetric coefficient arrangement
 
-\[
+$$
 h=[a,\ b,\ c,\ b,\ a].
-\]
+$$
 
 Its frequency response can be written as
 
-\[
+$$
 H_{\mathrm{FIR}}(e^{j\omega})
 =
 \frac{e^{-j2\omega}}{8192}
 \left(c+2b\cos\omega+2a\cos 2\omega\right).
-\]
+$$
 
 The symmetry gives the filter linear phase, with a nominal group delay of two output samples.
 
@@ -222,15 +222,15 @@ The coefficient design uses three constraints:
 
 These constraints give the approximate floating-point coefficients
 
-\[
+$$
 a=0.1165,\qquad b=-0.3500,\qquad c=1.4670.
-\]
+$$
 
-The coefficients are quantised to Q3.13 by multiplying by \(2^{13}=8192\) and rounding. The final integer coefficients are
+The coefficients are quantised to Q3.13 by multiplying by $2^{13}=8192$ and rounding. The final integer coefficients are
 
-\[
+$$
 [954,\ -2867,\ 12018,\ -2867,\ 954].
-\]
+$$
 
 Their sum is 8192, giving unity DC gain after division by 8192.
 
@@ -384,13 +384,13 @@ input_tone_hz,cic_only_sndr_db,fir_compensated_sndr_db,sndr_change_db
 
 The change column is defined as
 
-\[
+$$
 \Delta\mathrm{SNDR}
 =
 \mathrm{SNDR}_{\mathrm{FIR}}
 -
 \mathrm{SNDR}_{\mathrm{CIC}}.
-\]
+$$
 
 ### 7.12 `docs/project_report.pdf`
 
@@ -545,14 +545,14 @@ The current script:
 9. Sums the remaining included bins, excluding DC and the first bin, for noise-plus-distortion power.
 10. Calculates
 
-\[
+$$
 \mathrm{SNDR}
 =
 10\log_{10}
 \left(
 \frac{P_{\mathrm{signal}}}{P_{\mathrm{noise+distortion}}}
 \right).
-\]
+$$
 
 The exact analysis settings are part of the measurement method. Keep them consistent when comparing runs.
 
@@ -625,7 +625,7 @@ Before producing a new, physically calibrated frequency-axis analysis, confirm t
 
 ### 12.3 CIC scaling and truncation
 
-The CIC has an unnormalised DC gain of \(2^{22}\). The RTL shifts its 24-bit result right by four bits before producing a 20-bit output, leaving an integer DC gain of \(2^{18}\) for the stated input scaling. The shift truncates discarded low bits.
+The CIC has an unnormalised DC gain of $2^{22}$. The RTL shifts its 24-bit result right by four bits before producing a 20-bit output, leaving an integer DC gain of $2^{18}$ for the stated input scaling. The shift truncates discarded low bits.
 
 ### 12.4 FIR rounding and output range
 
@@ -670,4 +670,5 @@ Possible future improvements include:
 This project implements a second-order CIC decimator for a sigma-delta ADC stream and evaluates a five-tap Q3.13 FIR filter for passband-droop compensation. It includes Verilog RTL, one-bit test vectors, MATLAB analysis, numerical simulation results, and a measured SNDR comparison.
 
 The measured results show that the FIR compensation improves SNDR at 500 Hz and 990 Hz, while degrading it at 10 Hz. The project also documents an important limitation: the FIR coefficient design and the current MATLAB sampling-frequency setting use an approximate 2 kHz model, whereas the actual CIC output rate for the stated configuration is 4882.8125 Hz.
+
 
