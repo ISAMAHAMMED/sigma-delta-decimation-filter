@@ -146,19 +146,17 @@ The integrator stages operate at the high input sampling rate. After downsamplin
 For a CIC filter with order $N$, decimation factor $R$, and differential delay $M$, the transfer function referred to the high-rate input is
 
 $$
-H_{\mathrm{CIC}}(z)
-=
-\left(\frac{1-z^{-RM}}{1-z^{-1}}\right)^N.
+H_{\mathrm{CIC}}(z) =
+\left(\frac{1-z^{-RM}}{1-z^{-1}}\right)^N
 $$
-
 For this project, $N=2$, $R=2048$, and $M=1$:
 
-$$
-H_{\mathrm{CIC}}(z)
-=
-\left(\frac{1-z^{-2048}}{1-z^{-1}}\right)^2.
-$$
+For this project, $N=2$, $R=2048$, and $M=1$.
 
+$$
+H_{\mathrm{CIC}}(z) =
+\left(\frac{1-z^{-2048}}{1-z^{-1}}\right)^2
+$$
 The unnormalised DC gain is
 
 $$
